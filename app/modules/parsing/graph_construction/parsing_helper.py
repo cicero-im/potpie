@@ -14,6 +14,7 @@ from app.modules.code_provider.code_provider_service import CodeProviderService
 from app.modules.parsing.graph_construction.parsing_schema import RepoDetails
 from app.modules.projects.projects_schema import ProjectStatusEnum
 from app.modules.projects.projects_service import ProjectService
+from security import safe_requests
 
 logger = logging.getLogger(__name__)
 
@@ -148,7 +149,7 @@ class ParseHelper:
         try:
             tarball_url = repo.get_archive_link("tarball", branch)
             headers = {"Authorization": f"Bearer {auth.token}"} if auth else {}
-            response = requests.get(tarball_url, stream=True, headers=headers)
+            response = safe_requests.get(tarball_url, stream=True, headers=headers)
             response.raise_for_status()
         except requests.exceptions.RequestException as e:
             logger.error(f"Error fetching tarball: {e}")

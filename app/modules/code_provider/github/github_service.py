@@ -8,7 +8,6 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import aiohttp
 import chardet
-import requests
 from fastapi import HTTPException
 from github import Github
 from github.Auth import AppAuth
@@ -20,6 +19,7 @@ from app.core.config_provider import config_provider
 from app.modules.projects.projects_model import Project
 from app.modules.projects.projects_service import ProjectService
 from app.modules.users.user_model import User
+from security import safe_requests
 
 logger = logging.getLogger(__name__)
 
@@ -66,7 +66,7 @@ class GithubService:
             "Authorization": f"Bearer {jwt}",
             "X-GitHub-Api-Version": "2022-11-28",
         }
-        response = requests.get(url, headers=headers)
+        response = safe_requests.get(url, headers=headers)
         if response.status_code != 200:
             raise HTTPException(
                 status_code=400, detail=f"Failed to get installation ID for {repo_name}"
