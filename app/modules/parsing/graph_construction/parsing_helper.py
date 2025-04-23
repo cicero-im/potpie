@@ -148,7 +148,7 @@ class ParseHelper:
         try:
             tarball_url = repo.get_archive_link("tarball", branch)
             headers = {"Authorization": f"Bearer {auth.token}"} if auth else {}
-            response = requests.get(tarball_url, stream=True, headers=headers)
+            response = requests.get(tarball_url, stream=True, headers=headers, timeout=60)
             response.raise_for_status()
         except requests.exceptions.RequestException as e:
             logger.error(f"Error fetching tarball: {e}")

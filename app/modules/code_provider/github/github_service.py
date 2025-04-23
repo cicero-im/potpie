@@ -66,7 +66,7 @@ class GithubService:
             "Authorization": f"Bearer {jwt}",
             "X-GitHub-Api-Version": "2022-11-28",
         }
-        response = requests.get(url, headers=headers)
+        response = requests.get(url, headers=headers, timeout=60)
         if response.status_code != 200:
             raise HTTPException(
                 status_code=400, detail=f"Failed to get installation ID for {repo_name}"
