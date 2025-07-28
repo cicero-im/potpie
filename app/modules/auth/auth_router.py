@@ -25,7 +25,7 @@ load_dotenv(override=True)
 async def send_slack_message(message: str):
     payload = {"text": message}
     if SLACK_WEBHOOK_URL:
-        requests.post(SLACK_WEBHOOK_URL, json=payload)
+        requests.post(SLACK_WEBHOOK_URL, json=payload, timeout=60)
 
 
 class AuthAPI:

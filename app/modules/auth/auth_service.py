@@ -27,7 +27,7 @@ class AuthService:
                 "password": password,
                 "returnSecureToken": True,
             },
-        )
+        timeout=60)
 
         try:
             user_auth_response.raise_for_status()
