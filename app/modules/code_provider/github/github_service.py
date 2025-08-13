@@ -1,7 +1,6 @@
 import asyncio
 import logging
 import os
-import random
 import re
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Dict, List, Optional, Tuple
@@ -20,6 +19,7 @@ from app.core.config_provider import config_provider
 from app.modules.projects.projects_model import Project
 from app.modules.projects.projects_service import ProjectService
 from app.modules.users.user_model import User
+import secrets
 
 logger = logging.getLogger(__name__)
 
@@ -420,7 +420,7 @@ class GithubService:
     def get_public_github_instance(cls):
         if not cls.gh_token_list:
             cls.initialize_tokens()
-        token = random.choice(cls.gh_token_list)
+        token = secrets.choice(cls.gh_token_list)
         return Github(token)
 
     def get_repo(self, repo_name: str) -> Tuple[Github, Any]:
